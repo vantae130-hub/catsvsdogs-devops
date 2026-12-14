@@ -1,0 +1,5 @@
+# A namespace keeps all objects of this application together.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: catsvsdogs

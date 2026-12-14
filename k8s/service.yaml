@@ -1,0 +1,17 @@
+# Service: one stable address that shares traffic between all ready Pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: catsvsdogs-svc
+  namespace: catsvsdogs
+  labels:
+    app: catsvsdogs                  # used later by the Prometheus ServiceMonitor
+spec:
+  type: NodePort                     # also opens a port on the cluster node
+  selector:
+    app: catsvsdogs                  # send traffic to Pods with this label
+  ports:
+    - name: http
+      port: 80                       # port of the Service inside the cluster
+      targetPort: http               # port 3000 of the container
+      nodePort: 30080                # kind maps this to http://localhost:30090 on the laptop

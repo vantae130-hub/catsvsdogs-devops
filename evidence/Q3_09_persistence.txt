@@ -1,0 +1,37 @@
+# Sharon Mathew | 2547247 | 2026-12-14 08:52:36 | docker compose down
+ Container node-mongo-devops-app-1 Stopping 
+ Container node-mongo-devops-app-1 Stopped 
+ Container node-mongo-devops-app-1 Removing 
+ Container node-mongo-devops-app-1 Removed 
+ Container node-mongo-devops-mongo-1 Stopping 
+ Container node-mongo-devops-mongo-1 Stopped 
+ Container node-mongo-devops-mongo-1 Removing 
+ Container node-mongo-devops-mongo-1 Removed 
+ Network node-mongo-devops_app-net Removing 
+ Network node-mongo-devops_app-net Removed 
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 08:52:38 | docker compose up -d --wait
+ Network node-mongo-devops_app-net Creating 
+ Network node-mongo-devops_app-net Creating 
+ Network node-mongo-devops_app-net Created 
+ Network node-mongo-devops_app-net Created 
+ Container node-mongo-devops-mongo-1 Creating 
+ Container node-mongo-devops-mongo-1 Created 
+ Container node-mongo-devops-app-1 Creating 
+ Container node-mongo-devops-app-1 Created 
+ Container node-mongo-devops-mongo-1 Starting 
+ Container node-mongo-devops-mongo-1 Started 
+ Container node-mongo-devops-mongo-1 Waiting 
+ Container node-mongo-devops-mongo-1 Healthy 
+ Container node-mongo-devops-app-1 Starting 
+ Container node-mongo-devops-app-1 Started 
+ Container node-mongo-devops-app-1 Waiting 
+ Container node-mongo-devops-mongo-1 Waiting 
+ Container node-mongo-devops-mongo-1 Healthy 
+ Container node-mongo-devops-app-1 Healthy 
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 08:52:52 | curl -s http://localhost:3000/notes
+[{"_id":"6b1f60fb2eed7899b204e84c","text":"Data survives docker compose down","createdAt":"2026-12-14T03:22:35.327Z","updatedAt":"2026-12-14T03:22:35.327Z","__v":0}]# exit code: 0
+

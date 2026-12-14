@@ -1,0 +1,9 @@
+# Sharon Mathew | 2547247 | 2026-12-14 08:52:32 | docker network inspect node-mongo-devops_app-net --format "{{.Name}} driver={{.Driver}}{{range .Containers}} | {{.Name}} {{.IPv4Address}}{{end}}"
+node-mongo-devops_app-net driver=bridge | node-mongo-devops-app-1 172.21.0.3/16 | node-mongo-devops-mongo-1 172.21.0.2/16
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 08:52:33 | docker volume ls --filter name=mongo-data
+DRIVER    VOLUME NAME
+local     node-mongo-devops_mongo-data
+# exit code: 0
+

@@ -1,0 +1,9 @@
+# Sharon Mathew | 2547247 | 2026-12-14 08:52:34 | curl -s http://localhost:3000/health
+{"status":"ok","db":"connected"}# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 08:52:35 | curl -s -X POST -H 'Content-Type: application/json' -d '{"text":"Data survives docker compose down"}' http://localhost:3000/notes
+{"text":"Data survives docker compose down","_id":"6b1f60fb2eed7899b204e84c","createdAt":"2026-12-14T03:22:35.327Z","updatedAt":"2026-12-14T03:22:35.327Z","__v":0}# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 08:52:35 | curl -s http://localhost:3000/notes
+[{"_id":"6b1f60fb2eed7899b204e84c","text":"Data survives docker compose down","createdAt":"2026-12-14T03:22:35.327Z","updatedAt":"2026-12-14T03:22:35.327Z","__v":0}]# exit code: 0
+

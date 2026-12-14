@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+*.log
+.env
+# real secrets never go to Git (only *.example.yaml files do)
+*secret*.yaml
+!*secret.example.yaml
+!helm/**/templates/secret.yaml
+# Word lock files
+~$*
+__pycache__/

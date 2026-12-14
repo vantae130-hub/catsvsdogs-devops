@@ -1,0 +1,55 @@
+# Deployment: keeps the wanted number of application Pods running and replaces failed ones.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catsvsdogs
+  namespace: catsvsdogs
+  labels:
+    app: catsvsdogs
+  annotations:
+    kubernetes.io/change-cause: "Initial release v1"   # shown in "kubectl rollout history"
+spec:
+  replicas: 2                        # Task 1: two copies, so one failure does not stop the app
+  selector:
+    matchLabels:
+      app: catsvsdogs                # the Deployment manages Pods that have this label
+  strategy:
+    type: RollingUpdate              # replace Pods step by step
+    rollingUpdate:
+      maxSurge: 1                    # at most one extra Pod during an update
+      maxUnavailable: 0              # never go below the wanted number of ready Pods
+  template:                          # template for every Pod
+    metadata:
+      labels:
+        app: catsvsdogs              # the Service finds the Pods by this label
+    spec:
+      containers:
+        - name: catsvsdogs
+          image: sharonmattheww/catsvsdogs:v1
+          ports:
+            - name: http
+              containerPort: 3000
+          resources:                 # Task 3: CPU and memory
+            requests:                # reserved for the Pod, used by the scheduler
+              cpu: 100m              # 0.1 CPU core
+              memory: 128Mi
+            limits:                  # maximum: CPU is slowed down, too much memory kills the container
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:            # the Pod gets traffic only while this succeeds
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:             # the container is restarted if this keeps failing
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          lifecycle:
+            preStop:                 # wait 5s so the Service stops sending traffic before shutdown
+              sleep: { seconds: 5 }
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
