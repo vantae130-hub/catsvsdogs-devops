@@ -1,0 +1,9 @@
+# Sharon Mathew | 2547247 | 2026-12-14 10:03:52 | curl -s "https://hub.docker.com/v2/repositories/sharonmattheww/catsvsdogs/tags" | python -c "import json,sys; [print(t[\"name\"], t[\"last_updated\"][:19]) for t in json.load(sys.stdin)[\"results\"]]"
+latest 2026-12-14T04:32:51
+sha-f8fdb60 2026-12-14T04:32:50
+v1.0.1 2026-12-14T04:32:48
+v2 2026-12-14T03:34:22
+v1 2026-12-14T03:34:14
+
+# exit code: 0
+

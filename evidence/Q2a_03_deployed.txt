@@ -1,0 +1,36 @@
+# Sharon Mathew | 2547247 | 2026-12-14 10:03:49 | kubectl describe deployment catsvsdogs -n catsvsdogs | grep Image
+    Image:      sharonmattheww/catsvsdogs:v1.0.1
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 10:03:50 | kubectl rollout history deployment/catsvsdogs -n catsvsdogs
+deployment.apps/catsvsdogs 
+REVISION  CHANGE-CAUSE
+1         Initial release v1
+2         Update image to v2
+3         Inject ConfigMap and Secret
+4         CI/CD deployed v1.0.1
+
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 10:03:50 | kubectl get deployments,pods -n catsvsdogs -l app=catsvsdogs
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/catsvsdogs   2/2     2            2           59m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/catsvsdogs-7fbd467787-ffnb9   1/1     Running   0          49s
+pod/catsvsdogs-7fbd467787-wx7kz   1/1     Running   0          35s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 10:03:50 | curl -s http://localhost:30090/healthz
+{"status":"ok","version":"v1.0.1","pod":"catsvsdogs-7fbd467787-ffnb9"}
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 10:03:51 | curl -s http://localhost:30090/ | grep -E "banner\"|Image version"
+  <div class="banner">Version 3 – deployed by CI/CD</div>
+  <p class="info">Image version: v1.0.1<br>
+
+# exit code: 0
+

@@ -1,0 +1,44 @@
+# Sharon Mathew | 2547247 | 2026-12-14 10:04:10 | gh run view $RUN -R $R
+
+✓ main CI-CD · 49212904064
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Build in 37s (ID 151396526486)
+✓ Test in 26s (ID 151396774944)
+✓ Publish in 16s (ID 151396955391)
+✓ Deploy in 32s (ID 151397067142)
+
+ARTIFACTS
+vantae130-hub~catsvsdogs-devops~PS2I6Q.dockerbuild
+image
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/vantae130-hub/catsvsdogs-devops/actions/runs/49212904064
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 10:04:14 | gh run view $RUN -R $R --log | grep "^Deploy" | grep -E "image updated|successfully rolled out|Waiting for deployment|version|CI/CD deployed|catsvsdogs-[0-9a-f]+-" | grep -vE "kubectl|##\[" | cut -f3- | cut -c30-200 | head -20
+5Z Current runner version: '2.338.2'
+deployment.apps/catsvsdogs image updated
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 old replicas are pending termination...
+deployment "catsvsdogs" successfully rolled out
+catsvsdogs-7c5b8d597c-6vfz5         1/1     Terminating   0          6m14s
+catsvsdogs-7fbd467787-ffnb9         1/1     Running       0          21s
+catsvsdogs-7fbd467787-wx7kz         1/1     Running       0          7s
+4         CI/CD deployed v1.0.1
+^[[36;1m$r = Invoke-RestMethod http://localhost:30090/healthz^[[0m
+^[[36;1m$r^[[0m
+^[[36;1mif ($r.version -ne $env:VERSION) { throw "Expected $($env:VERSION) but got $($r.version)" }^[[0m
+shell: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command ". '{0}'"
+env:
+  IMAGE: sharonmattheww/catsvsdogs
+  VERSION: v1.0.1
+
+# exit code: 0
+

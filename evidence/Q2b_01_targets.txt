@@ -20,3 +20,9 @@ node-exporter monitoring-prometheus-node-exporter-6fz7c up
 
 # exit code: 0
 
+# Sharon Mathew | 2547247 | 2026-12-14 10:03:55 | curl -s 'http://localhost:9090/api/v1/targets?state=active' | python -c "import json,sys; [print(t['labels']['job'], t['labels'].get('pod',''), t['health']) for t in json.load(sys.stdin)['data']['activeTargets'] if t['labels']['job']=='catsvsdogs-svc']"
+catsvsdogs-svc catsvsdogs-7fbd467787-wx7kz up
+catsvsdogs-svc catsvsdogs-7fbd467787-ffnb9 up
+
+# exit code: 0
+
