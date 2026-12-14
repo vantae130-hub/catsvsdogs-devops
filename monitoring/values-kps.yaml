@@ -1,0 +1,58 @@
+# Settings for the kube-prometheus-stack Helm chart (Prometheus, Alertmanager, Grafana + exporters).
+# The Grafana password is NOT here: it is passed with --set at install time.
+
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false   # use ServiceMonitors from every namespace
+    ruleSelectorNilUsesHelmValues: false             # use PrometheusRules from every namespace
+    scrapeInterval: 15s                              # collect metrics every 15 seconds
+    evaluationInterval: 15s                          # check alert rules every 15 seconds
+    retention: 24h
+    resources:
+      requests: { cpu: 100m, memory: 300Mi }
+      limits: { memory: 900Mi }
+
+kubelet:
+  serviceMonitor:
+    interval: 15s                                    # container CPU and memory (cAdvisor)
+
+alertmanager:
+  config:
+    route:                                           # decides who gets an alert
+      receiver: "null"                               # default: ignore alerts without a rule below
+      group_by: [alertname, namespace]
+      group_wait: 10s                                # wait before the first notification
+      group_interval: 30s                            # wait before sending changes of a group
+      repeat_interval: 1h                            # repeat while the alert is still firing
+      routes:
+        - matchers: ['severity="critical"']
+          receiver: ops-critical
+        - matchers: ['severity="warning"']
+          receiver: ops-warning
+    receivers:
+      - name: "null"
+      - name: ops-critical
+        webhook_configs:
+          - url: http://alert-webhook.monitoring.svc:8080/critical
+            send_resolved: true                      # also notify when the problem is over
+      - name: ops-warning
+        webhook_configs:
+          - url: http://alert-webhook.monitoring.svc:8080/warning
+            send_resolved: true
+
+grafana:
+  defaultDashboardsEnabled: false                    # show only our own dashboard
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard                       # loads ConfigMaps with this label
+      labelValue: "1"
+
+defaultRules:
+  create: false                                      # only our own alert rules, easier to explain
+
+# These control plane parts listen on localhost only in kind, so they cannot be scraped.
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeEtcd: { enabled: false }
+kubeProxy: { enabled: false }

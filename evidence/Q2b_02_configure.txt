@@ -1,0 +1,13 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:25:40 | kubectl apply -f monitoring/servicemonitor.yaml -f monitoring/prometheusrule.yaml -f monitoring/alert-webhook.yaml
+servicemonitor.monitoring.coreos.com/catsvsdogs created
+prometheusrule.monitoring.coreos.com/catsvsdogs-alerts created
+deployment.apps/alert-webhook created
+service/alert-webhook created
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:25:41 | bash scripts/load-dashboard.sh
+configmap/catsvsdogs-dashboard created
+
+# exit code: 0
+

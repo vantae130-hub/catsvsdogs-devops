@@ -1,0 +1,44 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:42 | kubectl get deployment catsvsdogs -n catsvsdogs
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+catsvsdogs   4/4     4            4           29m
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:42 | kubectl scale deployment catsvsdogs --replicas=0 -n catsvsdogs
+deployment.apps/catsvsdogs scaled
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:43 | kubectl get deployments,pods -n catsvsdogs -l app=catsvsdogs
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/catsvsdogs   0/0     0            0           29m
+
+NAME                              READY   STATUS        RESTARTS   AGE
+pod/catsvsdogs-7c5b8d597c-48692   1/1     Terminating   0          19m
+pod/catsvsdogs-7c5b8d597c-9jxtk   1/1     Terminating   0          19m
+pod/catsvsdogs-7c5b8d597c-hg7kk   1/1     Terminating   0          19m
+pod/catsvsdogs-7c5b8d597c-xs2bz   1/1     Terminating   0          19m
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:43 | curl -s -m 5 http://localhost:30090/healthz || echo "application is NOT reachable"
+{"status":"ok","version":"v2","pod":"catsvsdogs-7c5b8d597c-xs2bz"}
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:44 | python scripts/watch-alerts.py 100
+09:34:08 CatsVsDogsDown monitoring-kube-state-metrics-68f6687ff8-lgd2q -> pending
+09:34:38 CatsVsDogsDown monitoring-kube-state-metrics-68f6687ff8-lgd2q -> firing
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:35:27 | kubectl get deployment catsvsdogs -n catsvsdogs
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+catsvsdogs   0/0     0            0           31m
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:35:40 | curl -s -m 5 http://localhost:30090/healthz || echo "application is NOT reachable"
+application is NOT reachable
+
+# exit code: 0
+

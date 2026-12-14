@@ -1,0 +1,41 @@
+# Alert rules. "for" = how long the condition must stay true before the alert fires.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: catsvsdogs-alerts
+  namespace: catsvsdogs
+spec:
+  groups:
+    - name: catsvsdogs
+      rules:
+        - alert: CatsVsDogsDown                 # no Pod is available
+          expr: kube_deployment_status_replicas_available{namespace="catsvsdogs", deployment="catsvsdogs"} < 1
+          for: 30s
+          labels: { severity: critical }
+          annotations:
+            summary: "Cats vs Dogs is unavailable"
+            description: "No Pod of the application is available for 30 seconds."
+
+        - alert: CatsVsDogsHighCPU              # more than 80% of the 250m limit = 0.2 cores
+          expr: |
+            sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="catsvsdogs", container="catsvsdogs"}[1m]))
+              / on (pod)
+            sum by (pod) (kube_pod_container_resource_limits{namespace="catsvsdogs", container="catsvsdogs", resource="cpu"})
+              > 0.8
+          for: 1m
+          labels: { severity: warning }
+          annotations:
+            summary: "High CPU on {{ $labels.pod }}"
+            description: "{{ $labels.pod }} uses {{ $value | humanizePercentage }} of its CPU limit."
+
+        - alert: CatsVsDogsHighMemory           # more than 80% of the 256Mi limit
+          expr: |
+            sum by (pod) (container_memory_working_set_bytes{namespace="catsvsdogs", container="catsvsdogs"})
+              / on (pod)
+            sum by (pod) (kube_pod_container_resource_limits{namespace="catsvsdogs", container="catsvsdogs", resource="memory"})
+              > 0.8
+          for: 1m
+          labels: { severity: warning }
+          annotations:
+            summary: "High memory on {{ $labels.pod }}"
+            description: "{{ $labels.pod }} uses {{ $value | humanizePercentage }} of its memory limit."

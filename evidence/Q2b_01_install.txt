@@ -1,0 +1,39 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:22:03 | helm install monitoring prometheus-community/kube-prometheus-stack --version 96.2.1 -n monitoring --create-namespace -f monitoring/values-kps.yaml --set grafana.adminPassword="$(openssl rand -hex 12)" --wait --timeout 9m
+NAME: monitoring
+LAST DEPLOYED: Mon Dec 14 09:22:08 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 1
+NOTES:
+kube-prometheus-stack has been installed. Check its status by running:
+  kubectl --namespace monitoring get pods -l "release=monitoring"
+
+Get Grafana 'admin' user password by running:
+
+  kubectl --namespace monitoring get secrets monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+
+Access Grafana local instance:
+
+  export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=monitoring" -oname)
+  kubectl --namespace monitoring port-forward $POD_NAME 3000
+
+Get your grafana admin user password by running:
+
+  kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:25:12 | kubectl get pods -n monitoring
+NAME                                                     READY   STATUS            RESTARTS   AGE
+alertmanager-monitoring-kube-prometheus-alertmanager-0   1/2     Running           0          2m30s
+monitoring-grafana-54b8599b5b-dkrwl                      3/3     Running           0          2m51s
+monitoring-kube-prometheus-operator-7465fdcc58-jlfw8     1/1     Running           0          2m51s
+monitoring-kube-state-metrics-68f6687ff8-lgd2q           1/1     Running           0          2m51s
+monitoring-prometheus-node-exporter-6fz7c                1/1     Running           0          2m51s
+prometheus-monitoring-kube-prometheus-prometheus-0       0/2     PodInitializing   0          2m30s
+
+# exit code: 0
+

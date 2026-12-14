@@ -1,0 +1,106 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:27:34 | kubectl apply -f monitoring/load-generator.yaml
+job.batch/load-generator created
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:27:34 | python scripts/watch-alerts.py 180
+09:28:38 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-48692 -> pending
+09:28:38 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-xs2bz -> pending
+09:28:53 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-9jxtk -> pending
+09:28:53 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-hg7kk -> pending
+09:29:23 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-9jxtk -> resolved
+09:29:38 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-48692 -> firing
+09:29:38 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-9jxtk -> pending
+09:29:38 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-xs2bz -> firing
+09:29:53 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-48692 -> resolved
+09:29:53 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-hg7kk -> firing
+09:30:08 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-48692 -> pending
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:30:35 | kubectl top pods -n catsvsdogs
+NAME                          CPU(cores)   MEMORY(bytes)   
+catsvsdogs-7c5b8d597c-48692   251m         33Mi            
+catsvsdogs-7c5b8d597c-9jxtk   250m         26Mi            
+catsvsdogs-7c5b8d597c-hg7kk   251m         36Mi            
+catsvsdogs-7c5b8d597c-xs2bz   250m         30Mi            
+load-generator-64v8z          86m          31Mi            
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:30:36 | kubectl get pods -n catsvsdogs
+NAME                                READY   STATUS      RESTARTS   AGE
+catsvsdogs-7c5b8d597c-48692         1/1     Running     0          16m
+catsvsdogs-7c5b8d597c-9jxtk         1/1     Running     0          16m
+catsvsdogs-7c5b8d597c-hg7kk         1/1     Running     0          16m
+catsvsdogs-7c5b8d597c-xs2bz         1/1     Running     0          16m
+catsvsdogs-cleanup-29953676-4nkd2   0/1     Completed   0          4m36s
+catsvsdogs-cleanup-29953678-rmfdj   0/1     Completed   0          2m36s
+catsvsdogs-cleanup-29953680-tbrjr   0/1     Completed   0          36s
+catsvsdogs-init-pv5g6               0/1     Completed   0          15m
+load-generator-64v8z                1/1     Running     0          3m2s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:30:36 | python scripts/watch-alerts.py 170
+09:30:37 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-48692 -> pending
+09:30:37 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-9jxtk -> firing
+09:30:37 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-xs2bz -> firing
+09:30:52 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-hg7kk -> pending
+09:31:07 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-48692 -> firing
+09:31:07 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-xs2bz -> resolved
+09:31:22 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-xs2bz -> pending
+09:31:37 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-hg7kk -> resolved
+09:31:52 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-9jxtk -> resolved
+09:31:52 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-hg7kk -> pending
+09:32:07 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-xs2bz -> resolved
+09:32:22 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-48692 -> resolved
+09:32:22 CatsVsDogsHighCPU catsvsdogs-7c5b8d597c-hg7kk -> resolved
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:29 | kubectl logs job/load-generator -n catsvsdogs
+burn started: {"burningSeconds":240,"pod":"catsvsdogs-7c5b8d597c-9jxtk"}
+burn started: {"burningSeconds":240,"pod":"catsvsdogs-7c5b8d597c-hg7kk"}
+burn started: {"burningSeconds":240,"pod":"catsvsdogs-7c5b8d597c-xs2bz"}
+burn started: {"burningSeconds":240,"pod":"catsvsdogs-7c5b8d597c-48692"}
+finished: 19600 successful, 0 failed requests
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:29 | kubectl get pods -n catsvsdogs
+NAME                                READY   STATUS      RESTARTS   AGE
+catsvsdogs-7c5b8d597c-48692         1/1     Running     0          19m
+catsvsdogs-7c5b8d597c-9jxtk         1/1     Running     0          19m
+catsvsdogs-7c5b8d597c-hg7kk         1/1     Running     0          18m
+catsvsdogs-7c5b8d597c-xs2bz         1/1     Running     0          19m
+catsvsdogs-cleanup-29953678-rmfdj   0/1     Completed   0          5m29s
+catsvsdogs-cleanup-29953680-tbrjr   0/1     Completed   0          3m29s
+catsvsdogs-cleanup-29953682-kl46p   0/1     Completed   0          89s
+catsvsdogs-init-pv5g6               0/1     Completed   0          18m
+load-generator-64v8z                0/1     Completed   0          5m55s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:30 | kubectl get events -n catsvsdogs --field-selector type=Warning --sort-by=.lastTimestamp | tail -15
+LAST SEEN   TYPE      REASON                 OBJECT                            MESSAGE
+24m         Warning   BackoffLimitExceeded   job/catsvsdogs-init               Job has reached the specified backoff limit
+21m         Warning   BackoffLimitExceeded   job/catsvsdogs-cleanup-29953662   Job has reached the specified backoff limit
+19m         Warning   BackoffLimitExceeded   job/catsvsdogs-cleanup-29953664   Job has reached the specified backoff limit
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:33:41 | python scripts/cpu-history.py 1797220680 1797220965
+CPU % of limit
+  48692 43 72 100 100 100 100 100 100 100 100 100 100 100 100 100 86 52 29 2 2
+  9jxtk 34 70 96 100 100 100 100 100 100 100 100 100 100 100 100 95 46 38 2 2
+  hg7kk 40 75 83 100 100 100 100 100 100 100 100 67 100 100 86 93 51 33 2 3
+  xs2bz 46 98 99 100 100 100 78 100 100 100 100 100 100 100 100 96 69 40 2 2
+% of periods throttled
+  48692 51 79 93 100 100 100 100 100 100 100 100 100 100 100 100 88 58 34 0 0
+  9jxtk 35 69 94 100 100 100 100 100 100 100 100 100 100 100 100 96 62 44 0 0
+  hg7kk 41 70 91 100 100 100 100 100 100 100 100 100 100 100 100 95 57 38 0 0
+  xs2bz 41 68 93 100 100 100 100 100 100 100 100 100 100 100 100 98 75 46 0 0
+
+# exit code: 0
+

@@ -1,0 +1,14 @@
+# ServiceMonitor: tells Prometheus to scrape /metrics of every Pod behind the app Service.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: catsvsdogs
+  namespace: catsvsdogs
+spec:
+  selector:
+    matchLabels:
+      app: catsvsdogs          # label on the Service catsvsdogs-svc
+  endpoints:
+    - port: http               # name of the Service port
+      path: /metrics
+      interval: 15s

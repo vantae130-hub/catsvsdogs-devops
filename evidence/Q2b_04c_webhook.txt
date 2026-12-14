@@ -1,0 +1,28 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:35:27 | kubectl logs -n monitoring deploy/alert-webhook --since=8m | grep -c alertname
+43
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:35:40 | kubectl logs -n monitoring deploy/alert-webhook --since=20m | grep -E '^ +"body":' | python -c "import json,sys
+for line in sys.stdin:
+    b = json.loads(json.loads('{' + line.strip().rstrip(',') + '}')['body'])
+    for a in b['alerts']:
+        print(b['receiver'], a['status'].upper(), a['labels']['alertname'], a['labels'].get('pod','')[-5:], 'start', a['startsAt'][11:19], 'end', a['endsAt'][11:19], '(UTC)')"
+ops-warning FIRING CatsVsDogsHighCPU 48692 start 03:59:20 end 00:00:00 (UTC)
+ops-warning FIRING CatsVsDogsHighCPU xs2bz start 03:59:20 end 00:00:00 (UTC)
+ops-warning RESOLVED CatsVsDogsHighCPU 48692 start 03:59:20 end 03:59:35 (UTC)
+ops-warning FIRING CatsVsDogsHighCPU hg7kk start 03:59:35 end 00:00:00 (UTC)
+ops-warning FIRING CatsVsDogsHighCPU xs2bz start 03:59:20 end 00:00:00 (UTC)
+ops-warning FIRING CatsVsDogsHighCPU 9jxtk start 04:00:20 end 00:00:00 (UTC)
+ops-warning RESOLVED CatsVsDogsHighCPU hg7kk start 03:59:35 end 04:00:20 (UTC)
+ops-warning FIRING CatsVsDogsHighCPU xs2bz start 03:59:20 end 00:00:00 (UTC)
+ops-warning FIRING CatsVsDogsHighCPU 48692 start 04:00:50 end 00:00:00 (UTC)
+ops-warning FIRING CatsVsDogsHighCPU 9jxtk start 04:00:20 end 00:00:00 (UTC)
+ops-warning RESOLVED CatsVsDogsHighCPU xs2bz start 03:59:20 end 04:00:50 (UTC)
+ops-warning FIRING CatsVsDogsHighCPU 48692 start 04:00:50 end 00:00:00 (UTC)
+ops-warning RESOLVED CatsVsDogsHighCPU 9jxtk start 04:00:20 end 04:01:35 (UTC)
+ops-warning RESOLVED CatsVsDogsHighCPU 48692 start 04:00:50 end 04:02:05 (UTC)
+ops-critical FIRING CatsVsDogsDown lgd2q start 04:04:20 end 00:00:00 (UTC)
+
+# exit code: 0
+

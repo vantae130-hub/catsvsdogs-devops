@@ -1,0 +1,22 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:27:15 | curl -s 'http://localhost:9090/api/v1/targets?state=active' | python -c "import json,sys; [print(t['labels']['job'], t['labels'].get('pod',''), t['health']) for t in json.load(sys.stdin)['data']['activeTargets']]"
+catsvsdogs-svc catsvsdogs-7c5b8d597c-9jxtk up
+catsvsdogs-svc catsvsdogs-7c5b8d597c-xs2bz up
+catsvsdogs-svc catsvsdogs-7c5b8d597c-48692 up
+catsvsdogs-svc catsvsdogs-7c5b8d597c-hg7kk up
+monitoring-grafana monitoring-grafana-54b8599b5b-dkrwl up
+monitoring-kube-prometheus-alertmanager alertmanager-monitoring-kube-prometheus-alertmanager-0 up
+monitoring-kube-prometheus-alertmanager alertmanager-monitoring-kube-prometheus-alertmanager-0 up
+apiserver  up
+coredns coredns-589f44dc88-kh7s8 up
+coredns coredns-589f44dc88-kzz9w up
+kubelet  up
+kubelet  up
+kubelet  up
+monitoring-kube-prometheus-operator monitoring-kube-prometheus-operator-7465fdcc58-jlfw8 up
+monitoring-kube-prometheus-prometheus prometheus-monitoring-kube-prometheus-prometheus-0 up
+monitoring-kube-prometheus-prometheus prometheus-monitoring-kube-prometheus-prometheus-0 up
+kube-state-metrics monitoring-kube-state-metrics-68f6687ff8-lgd2q up
+node-exporter monitoring-prometheus-node-exporter-6fz7c up
+
+# exit code: 0
+

@@ -1,0 +1,45 @@
+# Simulates high traffic: starts a CPU burn on every Pod, then sends requests for 4 minutes.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: load-generator
+  namespace: catsvsdogs
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 300
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load
+          image: sharonmattheww/catsvsdogs:v2
+          command: ["node", "-e"]
+          args:
+            - |
+              const dns = require('dns').promises;
+              const SECONDS = 240;
+              const web = 'http://catsvsdogs-svc.catsvsdogs.svc.cluster.local';
+              let ok = 0, failed = 0;
+              const hit = async (url, method = 'GET') => {
+                try { const r = await fetch(url, { method }); await r.text(); r.ok ? ok++ : failed++; }
+                catch { failed++; }
+              };
+              (async () => {
+                for (const ip of await dns.resolve4('catsvsdogs-headless.catsvsdogs.svc.cluster.local')) {
+                  const r = await fetch(`http://${ip}:3000/admin/burn?seconds=${SECONDS}`);
+                  console.log('burn started:', await r.text());
+                }
+                const end = Date.now() + SECONDS * 1000;
+                const user = async () => {           // one simulated user
+                  while (Date.now() < end) {
+                    await hit(web + '/');
+                    await hit(web + '/vote/' + (Math.random() < 0.6 ? 'cat' : 'dog'), 'POST');
+                    await new Promise((r) => setTimeout(r, 100));
+                  }
+                };
+                await Promise.all(Array.from({ length: 5 }, user));
+                console.log(`finished: ${ok} successful, ${failed} failed requests`);
+              })();
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 300m, memory: 192Mi }
