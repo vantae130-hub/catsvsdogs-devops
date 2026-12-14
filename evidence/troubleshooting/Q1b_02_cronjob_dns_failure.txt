@@ -1,0 +1,30 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:10:24 | kubectl apply -f k8s/cronjob.yaml
+cronjob.batch/catsvsdogs-cleanup created
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:13 | kubectl get cronjobs -n catsvsdogs
+NAME                 SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+catsvsdogs-cleanup   */2 * * * *   <none>     False     1        13s             3m49s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:14 | kubectl get jobs -n catsvsdogs
+NAME                          STATUS    COMPLETIONS   DURATION   AGE
+catsvsdogs-cleanup-29953662   Failed    0/1           2m14s      2m14s
+catsvsdogs-cleanup-29953664   Running   0/1           14s        14s
+catsvsdogs-init               Failed    0/1           5m53s      5m53s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:15 | kubectl logs job.batch/catsvsdogs-cleanup-29953662 -n catsvsdogs
+Found 2 pods, using pod/catsvsdogs-cleanup-29953662-f64s6
+[cleanup] failed: queryA ENOTFOUND catsvsdogs-headless
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:16 | kubectl logs job.batch/catsvsdogs-cleanup-29953664 -n catsvsdogs
+Found 2 pods, using pod/catsvsdogs-cleanup-29953664-n7wh9
+
+# exit code: 0
+

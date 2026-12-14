@@ -1,0 +1,7 @@
+# Describes the chart (the package).
+apiVersion: v2
+name: catsvsdogs
+description: Cats vs Dogs voting app
+type: application
+version: 0.1.0        # version of the chart itself
+appVersion: "v2"      # default version of the application

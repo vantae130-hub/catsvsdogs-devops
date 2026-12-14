@@ -1,0 +1,18 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:53 | kubectl apply -f k8s/service.yaml
+service/catsvsdogs-svc created
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:54 | kubectl get svc,endpointslices -n catsvsdogs
+NAME                     TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE
+service/catsvsdogs-svc   NodePort   10.96.68.81   <none>        80:30080/TCP   0s
+
+NAME                                                  ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+endpointslice.discovery.k8s.io/catsvsdogs-svc-w9skj   IPv4          3000    10.244.0.7,10.244.0.8   0s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:05:00 | curl -s http://localhost:30090/healthz
+{"status":"ok","version":"v1","pod":"catsvsdogs-585996c646-985r8"}
+# exit code: 0
+

@@ -1,0 +1,21 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:18:32 | helm lint helm/catsvsdogs
+engine.go:214: [INFO] Missing required value: Set db.password, for example --set db.password=...
+==> Linting helm/catsvsdogs
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:18:33 | find helm -type f | sort
+helm/catsvsdogs/Chart.yaml
+helm/catsvsdogs/templates/NOTES.txt
+helm/catsvsdogs/templates/_helpers.tpl
+helm/catsvsdogs/templates/configmap.yaml
+helm/catsvsdogs/templates/deployment.yaml
+helm/catsvsdogs/templates/secret.yaml
+helm/catsvsdogs/templates/service.yaml
+helm/catsvsdogs/values.yaml
+
+# exit code: 0
+

@@ -1,0 +1,27 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:06:01 | kubectl scale deployment catsvsdogs --replicas=4 -n catsvsdogs
+deployment.apps/catsvsdogs scaled
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:06:02 | kubectl rollout status deployment/catsvsdogs -n catsvsdogs --timeout=120s
+Waiting for deployment "catsvsdogs" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 of 4 updated replicas are available...
+deployment "catsvsdogs" successfully rolled out
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:06:09 | kubectl get pods -o wide -n catsvsdogs
+NAME                          READY   STATUS    RESTARTS   AGE    IP            NODE                NOMINATED NODE   READINESS GATES
+catsvsdogs-585996c646-985r8   1/1     Running   0          104s   10.244.0.7    ete-control-plane   <none>           <none>
+catsvsdogs-585996c646-md4s7   1/1     Running   0          7s     10.244.0.9    ete-control-plane   <none>           <none>
+catsvsdogs-585996c646-vbb5m   1/1     Running   0          104s   10.244.0.8    ete-control-plane   <none>           <none>
+catsvsdogs-585996c646-zmmbk   1/1     Running   0          7s     10.244.0.10   ete-control-plane   <none>           <none>
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:06:10 | kubectl get deployments -n catsvsdogs
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+catsvsdogs   4/4     4            4           105s
+
+# exit code: 0
+

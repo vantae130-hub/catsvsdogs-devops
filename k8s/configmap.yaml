@@ -1,0 +1,10 @@
+# ConfigMap: non-sensitive settings, kept outside the image so they change without a rebuild.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catsvsdogs-config
+  namespace: catsvsdogs
+data:
+  APP_TITLE: "Pet Poll: Cats vs Dogs"   # heading on the web page
+  THEME: "dark"                         # light or dark
+  LOG_LEVEL: "info"                     # "debug" logs every request

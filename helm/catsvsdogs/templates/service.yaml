@@ -1,0 +1,13 @@
+# Stable address for the Pods of this release
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "catsvsdogs.fullname" . }}
+  labels: {{- include "catsvsdogs.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  selector: {{- include "catsvsdogs.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: http

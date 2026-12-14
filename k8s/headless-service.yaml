@@ -1,0 +1,13 @@
+# Headless Service (clusterIP: None): DNS returns the IP of every Pod instead of one shared IP.
+# The Job and CronJob use it to reach each Pod, because each Pod keeps its own votes in memory.
+apiVersion: v1
+kind: Service
+metadata:
+  name: catsvsdogs-headless
+  namespace: catsvsdogs
+spec:
+  clusterIP: None
+  selector:
+    app: catsvsdogs
+  ports:
+    - port: 3000

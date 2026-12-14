@@ -1,0 +1,17 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:06 | docker push -q sharonmattheww/catsvsdogs:v1
+docker.io/sharonmattheww/catsvsdogs:v1
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:16 | docker push -q sharonmattheww/catsvsdogs:v2
+docker.io/sharonmattheww/catsvsdogs:v2
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:24 | docker images sharonmattheww/catsvsdogs
+IMAGE                          ID             DISK USAGE   CONTENT SIZE   EXTRA
+sharonmattheww/catsvsdogs:v1   187fe6036fb4        205MB         50.3MB        
+sharonmattheww/catsvsdogs:v2   7f908756febb        205MB         50.3MB        
+
+# exit code: 0
+

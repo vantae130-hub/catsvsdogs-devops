@@ -1,0 +1,22 @@
+# Job: runs a task once until it succeeds. Here: check and warm up every application Pod.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: catsvsdogs-init
+  namespace: catsvsdogs
+spec:
+  backoffLimit: 2                    # retry at most 2 times if the task fails
+  ttlSecondsAfterFinished: 86400     # delete the finished Job automatically after 1 day
+  template:
+    spec:
+      restartPolicy: Never           # on failure the Job starts a new Pod
+      containers:
+        - name: init
+          image: sharonmattheww/catsvsdogs:v2          # same image, different command
+          command: ["node", "scripts/init-task.js"]
+          env:
+            - name: PODS_HOST          # full DNS name: <service>.<namespace>.svc.cluster.local
+              value: catsvsdogs-headless.catsvsdogs.svc.cluster.local
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 200m, memory: 128Mi }

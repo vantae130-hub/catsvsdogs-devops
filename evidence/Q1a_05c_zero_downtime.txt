@@ -1,0 +1,7 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:06:10 | bash scripts/availability-check.sh 75 http://localhost:30090/healthz
+answered by v2: 123
+answered by v1: 79
+failed requests: 0
+
+# exit code: 0
+

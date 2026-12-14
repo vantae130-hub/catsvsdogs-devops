@@ -1,0 +1,24 @@
+# Default settings. Override with --set key=value or -f other-values.yaml.
+replicaCount: 2
+
+image:
+  repository: sharonmattheww/catsvsdogs
+  tag: ""                     # empty = use appVersion from Chart.yaml
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP             # reached with kubectl port-forward
+  port: 80
+
+config:                       # non-sensitive settings, stored in the ConfigMap
+  appTitle: "Cats vs Dogs (Helm)"
+  theme: light                # light or dark
+  logLevel: info
+
+db:                           # stored in the Secret
+  user: sample_user
+  password: ""                # never write it here: pass with --set db.password=...
+
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { cpu: 250m, memory: 256Mi }

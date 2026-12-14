@@ -1,0 +1,18 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:05:02 | kubectl describe deployment catsvsdogs -n catsvsdogs | grep -A 6 Limits
+    Limits:
+      cpu:     250m
+      memory:  256Mi
+    Requests:
+      cpu:         100m
+      memory:      128Mi
+    Liveness:      http-get http://:http/healthz delay=10s timeout=5s period=10s #success=1 #failure=3
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:05:48 | kubectl top pods -n catsvsdogs
+NAME                          CPU(cores)   MEMORY(bytes)   
+catsvsdogs-585996c646-985r8   16m          14Mi            
+catsvsdogs-585996c646-vbb5m   11m          12Mi            
+
+# exit code: 0
+

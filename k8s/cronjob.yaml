@@ -1,0 +1,29 @@
+# CronJob: creates a Job on a schedule. Here: remove old vote history every 2 minutes.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: catsvsdogs-cleanup
+  namespace: catsvsdogs
+spec:
+  schedule: "*/2 * * * *"            # minute hour day month weekday: every 2 minutes
+  concurrencyPolicy: Forbid          # do not start a run while the previous one is still working
+  successfulJobsHistoryLimit: 3      # keep the last 3 successful Jobs
+  failedJobsHistoryLimit: 1          # keep the last failed Job
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: cleanup
+              image: sharonmattheww/catsvsdogs:v2
+              command: ["node", "scripts/cleanup-task.js"]
+              env:
+                - name: PODS_HOST          # full DNS name: <service>.<namespace>.svc.cluster.local
+                  value: catsvsdogs-headless.catsvsdogs.svc.cluster.local
+                - name: MAX_AGE_SECONDS   # votes older than this are stale
+                  value: "60"
+              resources:
+                requests: { cpu: 50m, memory: 64Mi }
+                limits: { cpu: 200m, memory: 128Mi }

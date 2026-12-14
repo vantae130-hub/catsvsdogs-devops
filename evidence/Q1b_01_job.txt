@@ -1,0 +1,26 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:57 | kubectl apply -f k8s/job.yaml
+job.batch/catsvsdogs-init created
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:57 | kubectl wait --for=condition=complete job/catsvsdogs-init -n catsvsdogs --timeout=90s
+job.batch/catsvsdogs-init condition met
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:15:02 | kubectl get jobs -n catsvsdogs
+NAME              STATUS     COMPLETIONS   DURATION   AGE
+catsvsdogs-init   Complete   1/1           5s         5s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:15:02 | kubectl logs job/catsvsdogs-init -n catsvsdogs
+[init] found 4 Pod(s) behind catsvsdogs-headless.catsvsdogs.svc.cluster.local
+[init] catsvsdogs-7c5b8d597c-48692 v2 healthy, page warmed in 101 ms
+[init] catsvsdogs-7c5b8d597c-hg7kk v2 healthy, page warmed in 3 ms
+[init] catsvsdogs-7c5b8d597c-9jxtk v2 healthy, page warmed in 50 ms
+[init] catsvsdogs-7c5b8d597c-xs2bz v2 healthy, page warmed in 5 ms
+[init] done
+
+# exit code: 0
+

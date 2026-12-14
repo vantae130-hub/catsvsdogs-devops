@@ -1,0 +1,78 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:10:25 | kubectl apply -f k8s/configmap.yaml
+configmap/catsvsdogs-config created
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:10:25 | kubectl describe configmap catsvsdogs-config -n catsvsdogs
+Name:         catsvsdogs-config
+Namespace:    catsvsdogs
+Labels:       <none>
+Annotations:  <none>
+
+Data
+====
+APP_TITLE:
+----
+Pet Poll: Cats vs Dogs
+
+LOG_LEVEL:
+----
+info
+
+THEME:
+----
+dark
+
+
+BinaryData
+====
+
+Events:  <none>
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:16 | kubectl patch deployment catsvsdogs -n catsvsdogs --patch-file k8s/config-patch.yaml
+deployment.apps/catsvsdogs patched
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:17 | kubectl rollout status deployment/catsvsdogs -n catsvsdogs --timeout=180s
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 old replicas are pending termination...
+deployment "catsvsdogs" successfully rolled out
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:41 | kubectl exec deploy/catsvsdogs -n catsvsdogs -- env | grep -E '^(APP_|THEME|LOG_)'
+APP_VERSION=v2
+LOG_LEVEL=info
+THEME=dark
+APP_TITLE=Pet Poll: Cats vs Dogs
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:41 | kubectl exec deploy/catsvsdogs -n catsvsdogs -- head -n 5 /etc/config/APP_TITLE /etc/config/THEME
+==> /etc/config/APP_TITLE <==
+Pet Poll: Cats vs Dogs
+==> /etc/config/THEME <==
+dark
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:14:42 | curl -s http://localhost:30090/ | grep -E "<h1>|Theme:"
+  <h1>Pet Poll: Cats vs Dogs</h1>
+  Theme: dark<br>
+
+# exit code: 0
+

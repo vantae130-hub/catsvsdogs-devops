@@ -1,0 +1,37 @@
+# Patch for the running Deployment: adds the ConfigMap and the Secret to the application Pods.
+# Apply: kubectl patch deployment catsvsdogs -n catsvsdogs --patch-file k8s/config-patch.yaml
+metadata:
+  annotations:
+    kubernetes.io/change-cause: "Inject ConfigMap and Secret"
+spec:
+  template:
+    spec:
+      securityContext:
+        fsGroup: 1000                   # lets the non-root app user read the Secret files
+      containers:
+        - name: catsvsdogs
+          envFrom:
+            - configMapRef:
+                name: catsvsdogs-config # every key becomes an environment variable
+          env:
+            - name: DB_USER             # single keys taken from the Secret
+              valueFrom:
+                secretKeyRef: { name: db-credentials, key: DB_USER }
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: db-credentials, key: DB_PASSWORD }
+          volumeMounts:
+            - name: config
+              mountPath: /etc/config    # the same settings as files
+              readOnly: true
+            - name: db-credentials
+              mountPath: /etc/secrets
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: catsvsdogs-config
+        - name: db-credentials
+          secret:
+            secretName: db-credentials
+            defaultMode: 0440           # owner and group may read, nobody else

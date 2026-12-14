@@ -1,0 +1,5 @@
+{{ .Chart.Name }} is deployed as release "{{ .Release.Name }}" (revision {{ .Release.Revision }}).
+
+Open it with:
+  kubectl port-forward svc/{{ include "catsvsdogs.fullname" . }} 8082:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+  http://localhost:8082

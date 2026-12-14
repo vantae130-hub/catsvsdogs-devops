@@ -1,0 +1,65 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:18:33 | helm install cvd helm/catsvsdogs -n catsvsdogs-helm --create-namespace --set db.password="$(openssl rand -hex 12)" --wait --timeout 180s
+NAME: cvd
+LAST DEPLOYED: Mon Dec 14 09:18:34 2026
+NAMESPACE: catsvsdogs-helm
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+catsvsdogs is deployed as release "cvd" (revision 1).
+
+Open it with:
+  kubectl port-forward svc/cvd-catsvsdogs 8082:80 -n catsvsdogs-helm
+  http://localhost:8082
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:18:46 | curl -s http://localhost:8082/ | grep -E '<h1>|Theme:'
+  <h1>Cats vs Dogs (Helm)</h1>
+  Theme: light<br>
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:18:47 | helm upgrade cvd helm/catsvsdogs -n catsvsdogs-helm --reuse-values --set config.theme=dark --set config.appTitle='Cats vs Dogs (Helm upgraded)' --wait --timeout 180s
+Release "cvd" has been upgraded. Happy Helming!
+NAME: cvd
+LAST DEPLOYED: Mon Dec 14 09:18:47 2026
+NAMESPACE: catsvsdogs-helm
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+NOTES:
+catsvsdogs is deployed as release "cvd" (revision 2).
+
+Open it with:
+  kubectl port-forward svc/cvd-catsvsdogs 8082:80 -n catsvsdogs-helm
+  http://localhost:8082
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:19:04 | curl -s http://localhost:8082/ | grep -E '<h1>|Theme:'
+  <h1>Cats vs Dogs (Helm upgraded)</h1>
+  Theme: dark<br>
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:19:04 | helm list -n catsvsdogs-helm
+NAME	NAMESPACE      	REVISION	UPDATED                             	STATUS  	CHART           	APP VERSION
+cvd 	catsvsdogs-helm	2       	2026-12-14 09:18:47.638393 +0530 IST	deployed	catsvsdogs-0.1.0	v2         
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:19:05 | helm history cvd -n catsvsdogs-helm
+REVISION	UPDATED                 	STATUS    	CHART           	APP VERSION	DESCRIPTION     
+1       	Mon Dec 14 09:18:34 2026	superseded	catsvsdogs-0.1.0	v2         	Install complete
+2       	Mon Dec 14 09:18:47 2026	deployed  	catsvsdogs-0.1.0	v2         	Upgrade complete
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:19:05 | kubectl get pods -n catsvsdogs-helm
+NAME                              READY   STATUS    RESTARTS   AGE
+cvd-catsvsdogs-79d8cb7b77-8rr28   1/1     Running   0          17s
+cvd-catsvsdogs-79d8cb7b77-9cblj   1/1     Running   0          12s
+
+# exit code: 0
+

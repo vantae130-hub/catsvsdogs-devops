@@ -1,0 +1,34 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:07:26 | kubectl get deployments,pods,svc -n catsvsdogs
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/catsvsdogs   4/4     4            4           3m1s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/catsvsdogs-7798576895-27fz5   1/1     Running   0          50s
+pod/catsvsdogs-7798576895-6t5c6   1/1     Running   0          43s
+pod/catsvsdogs-7798576895-c4g2c   1/1     Running   0          71s
+pod/catsvsdogs-7798576895-f6vgt   1/1     Running   0          57s
+
+NAME                     TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE
+service/catsvsdogs-svc   NodePort   10.96.68.81   <none>        80:30080/TCP   2m32s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:07:26 | kubectl describe deployment catsvsdogs -n catsvsdogs | grep Image
+    Image:      sharonmattheww/catsvsdogs:v2
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:07:27 | curl -s http://localhost:30090/healthz
+{"status":"ok","version":"v2","pod":"catsvsdogs-7798576895-27fz5"}
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:07:28 | curl -s http://localhost:30090/ | grep -E "banner\"|Image version"
+  <div class="banner">Version 2</div>
+  <p class="info">Image version: v2<br>
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:07:33 | curl -s http://localhost:8081/healthz   # through: kubectl port-forward svc/catsvsdogs-svc 8081:80 -n catsvsdogs
+{"status":"ok","version":"v2","pod":"catsvsdogs-7798576895-c4g2c"}
+# exit code: 0
+

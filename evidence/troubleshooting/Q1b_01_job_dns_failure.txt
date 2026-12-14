@@ -1,0 +1,22 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:08:21 | kubectl apply -f k8s/job.yaml
+job.batch/catsvsdogs-init created
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:08:22 | kubectl wait --for=condition=complete job/catsvsdogs-init -n catsvsdogs --timeout=120s
+error: timed out waiting for the condition on jobs/catsvsdogs-init
+
+# exit code: 1
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:10:22 | kubectl get jobs -n catsvsdogs
+NAME              STATUS   COMPLETIONS   DURATION   AGE
+catsvsdogs-init   Failed   0/1           2m2s       2m2s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:10:23 | kubectl logs job/catsvsdogs-init -n catsvsdogs
+Found 3 pods, using pod/catsvsdogs-init-dxh54
+[init] failed: queryA ENOTFOUND catsvsdogs-headless
+
+# exit code: 0
+

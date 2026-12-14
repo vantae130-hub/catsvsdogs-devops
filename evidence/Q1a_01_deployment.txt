@@ -1,0 +1,26 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:25 | kubectl apply -f k8s/namespace.yaml -f k8s/deployment.yaml
+namespace/catsvsdogs created
+deployment.apps/catsvsdogs created
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:26 | kubectl rollout status deployment/catsvsdogs -n catsvsdogs --timeout=180s
+Waiting for deployment "catsvsdogs" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 of 2 updated replicas are available...
+deployment "catsvsdogs" successfully rolled out
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:51 | kubectl get deployments -n catsvsdogs
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+catsvsdogs   2/2     2            2           27s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:04:52 | kubectl get pods -n catsvsdogs
+NAME                          READY   STATUS    RESTARTS   AGE
+catsvsdogs-585996c646-985r8   1/1     Running   0          28s
+catsvsdogs-585996c646-vbb5m   1/1     Running   0          28s
+
+# exit code: 0
+
