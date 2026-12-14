@@ -7,3 +7,11 @@
 # Sharon Mathew | 2547247 | 2026-12-14 08:52:35 | curl -s http://localhost:3000/notes
 [{"_id":"6b1f60fb2eed7899b204e84c","text":"Data survives docker compose down","createdAt":"2026-12-14T03:22:35.327Z","updatedAt":"2026-12-14T03:22:35.327Z","__v":0}]# exit code: 0
 
+# Sharon Mathew | 2547247 | 2026-12-14 09:59:22 | curl -s -o /dev/null -w 'DELETE /notes/6b1f70a2ff49d3a440570c32 -> HTTP %{http_code}' -X DELETE http://localhost:3000/notes/6b1f70a2ff49d3a440570c32
+DELETE /notes/6b1f70a2ff49d3a440570c32 -> HTTP 204
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:59:23 | curl -s http://localhost:3000/notes
+[{"_id":"6b1f60fb2eed7899b204e84c","text":"Data survives docker compose down","createdAt":"2026-12-14T03:22:35.327Z","updatedAt":"2026-12-14T03:22:35.327Z","__v":0}]
+# exit code: 0
+

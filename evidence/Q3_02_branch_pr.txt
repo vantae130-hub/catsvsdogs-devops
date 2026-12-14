@@ -35,3 +35,29 @@ hint: if you need to wait for this pull request to be reviewed, merged, or close
 
 # exit code: 0
 
+# Sharon Mathew | 2547247 | 2026-12-14 09:58:43 | git pull origin main
+From https://github.com/vantae130-hub/node-mongo-devops
+ * branch            main       -> FETCH_HEAD
+Updating b981b70..0c89c18
+Fast-forward
+ README.md        |  1 +
+ src/app.js       | 18 +++++++++++++++++-
+ test/app.test.js | 17 ++++++++++++++++-
+ 3 files changed, 34 insertions(+), 2 deletions(-)
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:58:44 | git log --oneline --graph
+*   0c89c18 Merge pull request #1 from vantae130-hub/feature/add-delete-note
+|\  
+| * cad51c4 Add DELETE /notes/:id with tests and a delete button
+|/  
+* b981b70 Add notes app with Docker, Compose and CI workflow
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:58:44 | gh pr view 1 --json number,title,state,mergedAt,url
+{"mergedAt":"2026-12-14T04:18:57Z","number":1,"state":"MERGED","title":"Add delete note feature","url":"https://github.com/vantae130-hub/node-mongo-devops/pull/1"}
+
+# exit code: 0
+

@@ -1,0 +1,235 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:58:56 | docker build -q -t sharonmattheww/node-mongo-app:1.0.0 -t sharonmattheww/node-mongo-app:latest .
+sha256:292c6d47eb9a21c49669894ff3ecd1497d5d2baf15b395d56e0bb61d55730e35
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:58:59 | docker images | grep node-mongo-app
+sharonmattheww/node-mongo-app:1.0.0                                                    292c6d47eb9a        214MB         51.1MB        
+sharonmattheww/node-mongo-app:latest                                                   292c6d47eb9a        214MB         51.1MB        
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:59:00 | docker push sharonmattheww/node-mongo-app:1.0.0
+The push refers to repository [docker.io/sharonmattheww/node-mongo-app]
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+44136fa355b3: Mounted from sharonmattheww/catsvsdogs
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+4feea04c1543: Mounted from sharonmattheww/catsvsdogs
+6a0ac1617861: Waiting
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+20d3e2bc299a: Waiting
+6a0ac1617861: Mounted from sharonmattheww/catsvsdogs
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+20d3e2bc299a: Waiting
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+20d3e2bc299a: Waiting
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+20d3e2bc299a: Waiting
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+20d3e2bc299a: Waiting
+e75764364555: Waiting
+b2cbbfe903b0: Mounted from sharonmattheww/catsvsdogs
+fff4e2c1b189: Mounted from sharonmattheww/catsvsdogs
+20d3e2bc299a: Waiting
+e75764364555: Waiting
+d0e7b5a595f7: Waiting
+20d3e2bc299a: Mounted from sharonmattheww/catsvsdogs
+e75764364555: Waiting
+d0e7b5a595f7: Waiting
+a642eb5a44a3: Waiting
+05a1ff70a463: Pushed
+a642eb5a44a3: Waiting
+e75764364555: Waiting
+d0e7b5a595f7: Waiting
+e75764364555: Waiting
+d0e7b5a595f7: Waiting
+a642eb5a44a3: Waiting
+a642eb5a44a3: Waiting
+e75764364555: Waiting
+d0e7b5a595f7: Waiting
+a642eb5a44a3: Waiting
+a642eb5a44a3: Pushed
+e75764364555: Pushed
+d0e7b5a595f7: Pushed
+1.0.0: digest: sha256:292c6d47eb9a21c49669894ff3ecd1497d5d2baf15b395d56e0bb61d55730e35 size: 856
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:59:09 | docker push sharonmattheww/node-mongo-app:latest
+The push refers to repository [docker.io/sharonmattheww/node-mongo-app]
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+44136fa355b3: Waiting
+4feea04c1543: Waiting
+6a0ac1617861: Waiting
+05a1ff70a463: Waiting
+05a1ff70a463: Waiting
+44136fa355b3: Already exists
+4feea04c1543: Waiting
+6a0ac1617861: Layer already exists
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+4feea04c1543: Waiting
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+05a1ff70a463: Waiting
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+05a1ff70a463: Waiting
+4feea04c1543: Waiting
+fff4e2c1b189: Waiting
+05a1ff70a463: Already exists
+20d3e2bc299a: Waiting
+4feea04c1543: Layer already exists
+e75764364555: Waiting
+b2cbbfe903b0: Waiting
+b2cbbfe903b0: Waiting
+fff4e2c1b189: Waiting
+20d3e2bc299a: Waiting
+e75764364555: Waiting
+d0e7b5a595f7: Waiting
+20d3e2bc299a: Layer already exists
+a642eb5a44a3: Waiting
+e75764364555: Waiting
+b2cbbfe903b0: Layer already exists
+fff4e2c1b189: Layer already exists
+d0e7b5a595f7: Waiting
+a642eb5a44a3: Waiting
+e75764364555: Layer already exists
+a642eb5a44a3: Waiting
+d0e7b5a595f7: Waiting
+d0e7b5a595f7: Layer already exists
+a642eb5a44a3: Layer already exists
+latest: digest: sha256:292c6d47eb9a21c49669894ff3ecd1497d5d2baf15b395d56e0bb61d55730e35 size: 856
+
+# exit code: 0
+

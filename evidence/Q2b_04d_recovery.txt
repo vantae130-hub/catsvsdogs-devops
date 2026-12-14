@@ -1,0 +1,48 @@
+# Sharon Mathew | 2547247 | 2026-12-14 09:57:08 | kubectl scale deployment catsvsdogs --replicas=2 -n catsvsdogs
+deployment.apps/catsvsdogs scaled
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:57:08 | kubectl rollout status deployment/catsvsdogs -n catsvsdogs --timeout=120s
+Waiting for deployment "catsvsdogs" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 of 2 updated replicas are available...
+deployment "catsvsdogs" successfully rolled out
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:57:15 | kubectl get deployments,pods -n catsvsdogs -l app=catsvsdogs
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/catsvsdogs   2/2     2            2           52m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/catsvsdogs-7c5b8d597c-6vfz5   1/1     Running   0          7s
+pod/catsvsdogs-7c5b8d597c-7mxjc   1/1     Running   0          7s
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:57:15 | curl -s http://localhost:30090/healthz
+{"status":"ok","version":"v2","pod":"catsvsdogs-7c5b8d597c-6vfz5"}
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:57:16 | python scripts/watch-alerts.py 75
+09:57:16 CatsVsDogsDown monitoring-kube-state-metrics-68f6687ff8-lgd2q -> firing
+09:57:52 CatsVsDogsDown monitoring-kube-state-metrics-68f6687ff8-lgd2q -> resolved
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:58:32 | kubectl logs -n monitoring deploy/alert-webhook --since=3m | grep -E '^ +"body":' | python -c "import json,sys
+for line in sys.stdin:
+    b = json.loads(json.loads('{' + line.strip().rstrip(',') + '}')['body'])
+    for a in b['alerts']:
+        print(b['receiver'], a['status'].upper(), a['labels']['alertname'], 'start', a['startsAt'][11:19], 'end', a['endsAt'][11:19], '(UTC)')"
+ops-critical RESOLVED CatsVsDogsDown start 04:04:20 end 04:27:35 (UTC)
+
+# exit code: 0
+
+# Sharon Mathew | 2547247 | 2026-12-14 09:58:32 | kubectl top pods -n catsvsdogs
+NAME                          CPU(cores)   MEMORY(bytes)   
+catsvsdogs-7c5b8d597c-6vfz5   6m           15Mi            
+catsvsdogs-7c5b8d597c-7mxjc   6m           12Mi            
+
+# exit code: 0
+
