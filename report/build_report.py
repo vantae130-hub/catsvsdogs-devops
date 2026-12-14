@@ -249,7 +249,7 @@ new_page()
 h(1, "Links")
 table([
     ("Item", "Link / value"),
-    ("Repository A: Cats vs Dogs (private, it uses a self-hosted runner)", REPO_A),
+    ("Repository A: Cats vs Dogs (public)", REPO_A),
     ("Repository B: Node.js + MongoDB (public)", REPO_B),
     ("Pull Request (Q3)", REPO_B + "/pull/1"),
     ("Successful CI run after merge (Q3)", REPO_B + "/actions/runs/49211413824"),
@@ -416,7 +416,8 @@ wf_path = ".github/workflows/ci-cd.yml"
 wf = source(wf_path)
 h(1, "Question 2(a): CI/CD pipeline with GitHub Actions")
 para("Pipeline: Build → Test → Publish → Deploy. The first three jobs run on GitHub's Linux machines. "
-     "Deploy runs on a self-hosted runner on the laptop, because the Kubernetes cluster is there.")
+     "Deploy runs on a self-hosted runner on the laptop, because the Kubernetes cluster is there. "
+     "The runner was removed after the successful run, before the repository was made public.")
 
 task("Q2a.1", "Trigger the pipeline automatically on push", "2 marks",
      "The \"on: push\" rule makes GitHub start the workflow by itself when matching files change on main.")
