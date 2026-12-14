@@ -1,4 +1,4 @@
-# Sharon Mathew | 2547247 | 2026-12-14 08:53:09 | git config --list --show-origin | grep user
+# Sharon Mathew | 2547247 | 2026-12-14 09:37:17 | git config --list --show-origin | grep user
 file:C:/Users/Sharon/.gitconfig	user.name=sharonmattheww
 file:C:/Users/Sharon/.gitconfig	user.email=sharon1103korba@gmail.com
 file:.git/config	user.name=sharonmattheww
@@ -6,20 +6,20 @@ file:.git/config	user.email=sharon1103korba@gmail.com
 
 # exit code: 0
 
-# Sharon Mathew | 2547247 | 2026-12-14 08:53:09 | git remote -v
-origin	https://github.com/sharonmattheww/node-mongo-devops.git (fetch)
-origin	https://github.com/sharonmattheww/node-mongo-devops.git (push)
+# Sharon Mathew | 2547247 | 2026-12-14 09:37:17 | git remote -v
+origin	https://github.com/vantae130-hub/node-mongo-devops.git (fetch)
+origin	https://github.com/vantae130-hub/node-mongo-devops.git (push)
 
 # exit code: 0
 
-# Sharon Mathew | 2547247 | 2026-12-14 08:53:10 | git push -u origin main
+# Sharon Mathew | 2547247 | 2026-12-14 09:37:17 | git push -u origin main
 branch 'main' set up to track 'origin/main'.
-To https://github.com/sharonmattheww/node-mongo-devops.git
+To https://github.com/vantae130-hub/node-mongo-devops.git
  * [new branch]      main -> main
 
 # exit code: 0
 
-# Sharon Mathew | 2547247 | 2026-12-14 08:53:14 | git log --oneline
+# Sharon Mathew | 2547247 | 2026-12-14 09:37:20 | git log --oneline
 b981b70 Add notes app with Docker, Compose and CI workflow
 
 # exit code: 0

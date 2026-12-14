@@ -1,23 +1,23 @@
-# Sharon Mathew | 2547247 | 2026-12-14 08:53:28 | git switch -c feature/add-delete-note
-Switched to a new branch 'feature/add-delete-note'
+# Sharon Mathew | 2547247 | 2026-12-14 09:37:21 | git log --oneline main..feature/add-delete-note
+cad51c4 Add DELETE /notes/:id with tests and a delete button
 
 # exit code: 0
 
-# Sharon Mathew | 2547247 | 2026-12-14 08:53:36 | git push -u origin feature/add-delete-note
+# Sharon Mathew | 2547247 | 2026-12-14 09:37:22 | git push -u origin feature/add-delete-note
 remote: 
 remote: Create a pull request for 'feature/add-delete-note' on GitHub by visiting:        
-remote:      https://github.com/sharonmattheww/node-mongo-devops/pull/new/feature/add-delete-note        
+remote:      https://github.com/vantae130-hub/node-mongo-devops/pull/new/feature/add-delete-note        
 remote: 
 branch 'feature/add-delete-note' set up to track 'origin/feature/add-delete-note'.
-To https://github.com/sharonmattheww/node-mongo-devops.git
+To https://github.com/vantae130-hub/node-mongo-devops.git
  * [new branch]      feature/add-delete-note -> feature/add-delete-note
 
 # exit code: 0
 
-# Sharon Mathew | 2547247 | 2026-12-14 08:53:39 | gh pr create --base main --head feature/add-delete-note --title "Add delete note feature" --body-file "$PRB"
-https://github.com/sharonmattheww/node-mongo-devops/pull/1
+# Sharon Mathew | 2547247 | 2026-12-14 09:37:25 | gh pr create --repo vantae130-hub/node-mongo-devops --base main --head feature/add-delete-note --title "Add delete note feature" --body-file "$PRB"
+https://github.com/vantae130-hub/node-mongo-devops/pull/1
 hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
-    gh event listen --resource https://github.com/sharonmattheww/node-mongo-devops/pull/1 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+    gh event listen --resource https://github.com/vantae130-hub/node-mongo-devops/pull/1 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
   - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
   - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
   - Events carry no details; read the pull request to see what changed.
@@ -26,9 +26,10 @@ hint: if you need to wait for this pull request to be reviewed, merged, or close
 
 # exit code: 0
 
-# Sharon Mathew | 2547247 | 2026-12-14 08:53:43 | git branch -a
+# Sharon Mathew | 2547247 | 2026-12-14 09:37:28 | git branch -a
 * feature/add-delete-note
   main
+  remotes/origin/HEAD -> origin/main
   remotes/origin/feature/add-delete-note
   remotes/origin/main
 
